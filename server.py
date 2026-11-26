@@ -4,18 +4,15 @@ from flask import Flask, render_template, request, redirect, flash, url_for
 
 bookings_tracker = {}
 
-
 def load_clubs():
     with open('clubs.json') as c:
         list_of_clubs = json.load(c)['clubs']
         return list_of_clubs
 
-
 def load_competitions():
     with open('competitions.json') as comps:
         list_of_competitions = json.load(comps)['competitions']
         return list_of_competitions
-
 
 app = Flask(__name__)
 app.secret_key = 'something_special'
@@ -23,11 +20,9 @@ app.secret_key = 'something_special'
 competitions = load_competitions()
 clubs = load_clubs()
 
-
 @app.route('/')
 def index():
     return render_template('index.html')
-
 
 @app.route('/showSummary', methods=['POST'])
 def show_summary():
@@ -44,7 +39,6 @@ def show_summary():
     return render_template(
         'welcome.html', club=club, competitions=competitions, today=today
     )
-
 
 @app.route('/book/<competition>/<club>')
 def book(competition, club):
@@ -63,16 +57,15 @@ def book(competition, club):
         flash("Something went wrong - please try again")
         return redirect(url_for('index'))
 
-
 @app.route('/purchasePlaces', methods=['POST'])
 def purchase_places():
-    competition = [
-        c for c in competitions
-        if c['name'] == request.form.get('competition')
-    ][0]
-    club = [
-        c for c in clubs if c['name'] == request.form.get('club')
-    ][0]
+    # CORRECTION ICI : Utilisation de next() pour éviter le crash (IndexError)
+    competition = next((c for c in competitions if c['name'] == request.form.get('competition')), None)
+    club = next((c for c in clubs if c['name'] == request.form.get('club')), None)
+
+    if not competition or not club:
+        flash("Club ou compétition introuvable.")
+        return redirect(url_for('index'))
 
     try:
         places_required = int(request.form.get('places'))
@@ -86,8 +79,7 @@ def purchase_places():
         competition['date'], "%Y-%m-%d %H:%M:%S"
     )
     if competition_date < datetime.now():
-        flash("Cette compétition est déjà terminée, vous ne pouvez plus "
-              "réserver.")
+        flash("Cette compétition est déjà terminée, vous ne pouvez plus réserver.")
         return redirect(url_for(
             'book', competition=competition['name'], club=club['name']
         ))
@@ -100,16 +92,14 @@ def purchase_places():
 
     available_places = int(competition['numberOfPlaces'])
     if places_required > available_places:
-        flash("Il n'y a pas assez de places disponibles pour cette "
-              "compétition.")
+        flash("Il n'y a pas assez de places disponibles pour cette compétition.")
         return redirect(url_for(
             'book', competition=competition['name'], club=club['name']
         ))
 
     club_points = int(club['points'])
     if places_required > club_points:
-        flash("Vous n'avez pas assez de points pour réserver autant de "
-              "places.")
+        flash("Vous n'avez pas assez de points pour réserver autant de places.")
         return redirect(url_for(
             'book', competition=competition['name'], club=club['name']
         ))
@@ -118,15 +108,13 @@ def purchase_places():
     already_booked = bookings_tracker.get(booking_key, 0)
 
     if places_required > 12:
-        flash("Vous ne pouvez pas réserver plus de 12 places par "
-              "compétition.")
+        flash("Vous ne pouvez pas réserver plus de 12 places par compétition.")
         return redirect(url_for(
             'book', competition=competition['name'], club=club['name']
         ))
 
     if already_booked + places_required > 12:
-        flash(f"Vous avez déjà réservé {already_booked} places. Vous ne "
-              f"pouvez pas dépasser 12 places au total.")
+        flash(f"Vous avez déjà réservé {already_booked} places. Vous ne pouvez pas dépasser 12 places au total.")
         return redirect(url_for(
             'book', competition=competition['name'], club=club['name']
         ))
@@ -141,16 +129,13 @@ def purchase_places():
         'welcome.html', club=club, competitions=competitions, today=today
     )
 
-
 @app.route('/points')
 def show_points():
     return render_template('points.html', clubs=clubs)
 
-
 @app.route('/logout')
 def logout():
     return redirect(url_for('index'))
-
 
 if __name__ == "__main__":
     app.run(debug=True)

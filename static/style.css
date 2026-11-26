@@ -1,30 +1,68 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=DM+Sans:wght@400;500;600;700&display=swap');
 
+/* ==========================================================================
+   Tokens
+   Terrain vert profond + or du podium. Titres en Bricolage Grotesque,
+   texte en DM Sans.
+   ========================================================================== */
 :root {
-    --primary: #4F46E5;
-    --primary-hover: #4338CA;
-    --bg-gradient: linear-gradient(135deg, #F3F4F6 0%, #E5E7EB 100%);
+    --primary: #0B6E4F;
+    --primary-hover: #095A41;
+    --primary-soft: #DDF1E8;
+    --accent: #F2B705;
+    --accent-soft: #FFF4CC;
+
+    --ink: #0F2A20;
+    --text-main: #16241E;
+    --text-muted: #5E6F67;
+
+    --bg: #E9EFEB;
     --surface: #FFFFFF;
-    --text-main: #111827;
-    --text-muted: #6B7280;
-    --border: #E5E7EB;
-    --danger: #EF4444;
-    --danger-bg: #FEE2E2;
-    --success: #10B981;
-    --success-bg: #ECFDF5;
-    --shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.05), 0 8px 10px -6px rgba(0, 0, 0, 0.01);
-    --radius: 16px;
+    --surface-2: #F5F8F6;
+    --border: #D8E1DB;
+
+    --danger: #D64545;
+    --danger-bg: #FDECEC;
+    --success: #0B6E4F;
+    --success-bg: #E3F5EC;
+
+    --silver: #A9B4BC;
+    --bronze: #C58B5A;
+
+    --shadow-sm: 0 1px 2px rgba(15, 42, 32, 0.06);
+    --shadow: 0 1px 2px rgba(15, 42, 32, 0.05),
+              0 12px 32px -8px rgba(15, 42, 32, 0.14);
+    --shadow-lg: 0 2px 4px rgba(15, 42, 32, 0.06),
+                 0 24px 48px -12px rgba(15, 42, 32, 0.22);
+
+    --radius: 24px;
+    --radius-md: 14px;
+    --radius-sm: 10px;
+
+    --font-display: 'Bricolage Grotesque', 'DM Sans', system-ui, sans-serif;
+    --font-body: 'DM Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+    --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-* {
+/* ==========================================================================
+   Base
+   ========================================================================== */
+*,
+*::before,
+*::after {
     box-sizing: border-box;
     margin: 0;
     padding: 0;
 }
 
+html {
+    -webkit-text-size-adjust: 100%;
+}
+
 body {
-    font-family: 'Inter', sans-serif;
-    background: var(--bg-gradient);
+    font-family: var(--font-body);
+    font-size: 1rem;
     color: var(--text-main);
     line-height: 1.6;
     min-height: 100vh;
@@ -32,50 +70,109 @@ body {
     justify-content: center;
     align-items: flex-start;
     padding: 3rem 1rem;
+    -webkit-font-smoothing: antialiased;
+    background-color: var(--bg);
+    /* Fine trame de terrain, discrète */
+    background-image:
+        linear-gradient(rgba(11, 110, 79, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(11, 110, 79, 0.05) 1px, transparent 1px);
+    background-size: 44px 44px;
 }
 
+::selection {
+    background: var(--accent);
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   Conteneur (seule animation d'entrée de la page)
+   ========================================================================== */
 .container {
+    position: relative;
     width: 100%;
-    max-width: 900px;
+    max-width: 920px;
     background: var(--surface);
     padding: 3rem;
     border-radius: var(--radius);
-    box-shadow: var(--shadow);
-    animation: slideUp 0.6s ease-out;
+    box-shadow: var(--shadow-lg);
+    overflow: hidden;
+    animation: enter 0.7s var(--ease) both;
 }
 
-@keyframes slideUp {
-    from { opacity: 0; transform: translateY(20px); }
-    to { opacity: 1; transform: translateY(0); }
+/* Bandeau or + vert en haut du conteneur */
+.container::before {
+    content: "";
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 6px;
+    background: linear-gradient(90deg, var(--primary) 0 70%, var(--accent) 70% 100%);
 }
 
+@keyframes enter {
+    from { opacity: 0; transform: translateY(24px) scale(0.985); }
+    to   { opacity: 1; transform: none; }
+}
+
+/* ==========================================================================
+   Typographie
+   ========================================================================== */
 h1, h2, h3 {
-    font-weight: 700;
-    color: var(--text-main);
-    letter-spacing: -0.025em;
+    font-family: var(--font-display);
+    font-weight: 800;
+    color: var(--ink);
+    letter-spacing: -0.03em;
+    line-height: 1.1;
 }
 
-h1 { font-size: 2.25rem; text-align: center; margin-bottom: 2rem; }
-h2 { font-size: 1.5rem; }
+h1 {
+    font-size: clamp(2rem, 5vw, 2.75rem);
+    text-align: center;
+    margin-bottom: 2rem;
+}
 
-/* En-tête */
+h2 { font-size: 1.625rem; }
+h3 { font-size: 1.25rem; }
+
+a {
+    color: var(--primary);
+    text-underline-offset: 3px;
+}
+
+/* ==========================================================================
+   En-tête
+   ========================================================================== */
 .header-bar {
     display: flex;
     justify-content: space-between;
     align-items: center;
+    gap: 1rem;
+    flex-wrap: wrap;
     padding-bottom: 1.5rem;
-    border-bottom: 2px solid var(--border);
     margin-bottom: 2rem;
+    border-bottom: 1px solid var(--border);
 }
 
 .user-info {
     display: flex;
     flex-direction: column;
+    line-height: 1.3;
 }
-.user-info span { font-size: 0.875rem; color: var(--text-muted); }
-.user-info strong { font-size: 1.125rem; color: var(--primary); }
 
-/* Formulaires */
+.user-info span {
+    font-size: 0.875rem;
+    color: var(--text-muted);
+}
+
+.user-info strong {
+    font-family: var(--font-display);
+    font-size: 1.25rem;
+    font-weight: 700;
+    color: var(--ink);
+}
+
+/* ==========================================================================
+   Formulaires
+   ========================================================================== */
 .form-group {
     display: flex;
     flex-direction: column;
@@ -84,118 +181,196 @@ h2 { font-size: 1.5rem; }
 }
 
 label {
-    font-weight: 500;
-    font-size: 0.875rem;
-    color: var(--text-main);
+    font-weight: 600;
+    font-size: 0.9rem;
+    color: var(--ink);
 }
 
 input[type="email"],
 input[type="number"] {
     width: 100%;
-    padding: 0.75rem 1rem;
-    border: 2px solid var(--border);
-    border-radius: 10px;
+    padding: 0.85rem 1.1rem;
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
     font-size: 1rem;
     font-family: inherit;
-    transition: all 0.2s ease;
-    background: #F9FAFB;
+    color: var(--text-main);
+    background: var(--surface-2);
+    transition: border-color 0.2s, background-color 0.2s, box-shadow 0.2s;
+}
+
+input::placeholder {
+    color: #98A6A0;
+}
+
+input:hover {
+    border-color: #B9C8BF;
 }
 
 input:focus {
     outline: none;
     border-color: var(--primary);
-    background: #FFF;
-    box-shadow: 0 0 0 4px rgba(79, 70, 229, 0.1);
+    background: #fff;
+    box-shadow: 0 0 0 4px rgba(11, 110, 79, 0.15);
 }
 
-button, .btn {
-    display: inline-block;
-    text-align: center;
+/* ==========================================================================
+   Boutons
+   ========================================================================== */
+button,
+.btn {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 0.5rem;
     width: 100%;
-    padding: 0.875rem 1.5rem;
+    padding: 0.9rem 1.5rem;
     background: var(--primary);
-    color: white;
+    color: #fff;
     border: none;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
+    font-family: inherit;
     font-size: 1rem;
-    font-weight: 600;
+    font-weight: 700;
+    letter-spacing: 0.005em;
     cursor: pointer;
-    transition: all 0.2s ease;
     text-decoration: none;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 1px 2px rgba(11, 110, 79, 0.3),
+        0 8px 16px -6px rgba(11, 110, 79, 0.45);
+    transition: transform 0.2s var(--ease), box-shadow 0.2s, background-color 0.2s;
 }
 
-button:hover, .btn:hover {
+button:hover,
+.btn:hover {
     background: var(--primary-hover);
     transform: translateY(-2px);
-    box-shadow: 0 4px 12px rgba(79, 70, 229, 0.3);
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.18),
+        0 2px 4px rgba(11, 110, 79, 0.3),
+        0 14px 24px -8px rgba(11, 110, 79, 0.5);
+}
+
+button:active,
+.btn:active {
+    transform: translateY(0) scale(0.985);
+}
+
+button:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+    transform: none;
 }
 
 .btn-outline {
     background: transparent;
     color: var(--text-muted);
-    border: 2px solid var(--border);
+    border: 1.5px solid var(--border);
     width: auto;
-    padding: 0.5rem 1rem;
+    padding: 0.55rem 1.1rem;
+    font-weight: 600;
+    box-shadow: none;
 }
+
 .btn-outline:hover {
-    background: var(--text-muted);
-    color: white;
+    background: var(--ink);
+    border-color: var(--ink);
+    color: #fff;
     box-shadow: none;
     transform: none;
 }
 
-/* Messages Flash */
+/* Focus clavier visible partout */
+:is(a, button, input, .btn):focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+/* ==========================================================================
+   Messages flash
+   ========================================================================== */
 .flash-messages {
-    background-color: var(--danger-bg);
-    border-left: 4px solid var(--danger);
-    color: #991B1B;
+    position: relative;
+    background: var(--danger-bg);
+    border: 1px solid rgba(214, 69, 69, 0.25);
+    border-left: 5px solid var(--danger);
+    color: #8F2323;
     padding: 1rem 1.5rem;
-    border-radius: 10px;
+    border-radius: var(--radius-md);
     margin-bottom: 2rem;
     list-style: none;
     font-weight: 500;
 }
+
 .flash-messages.success {
-    background-color: var(--success-bg);
+    background: var(--success-bg);
+    border-color: rgba(11, 110, 79, 0.25);
     border-left-color: var(--success);
-    color: #065F46;
+    color: #064D36;
 }
 
-/* Cartes de compétitions */
+/* ==========================================================================
+   Cartes de compétitions
+   Une encoche de "billet" sépare le contenu du bouton.
+   ========================================================================== */
 .competitions-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
     gap: 1.5rem;
     margin-top: 1.5rem;
 }
 
 .competition-card {
-    background: #F9FAFB;
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 1.5rem;
-    transition: all 0.3s ease;
+    position: relative;
     display: flex;
     flex-direction: column;
+    background: var(--surface);
+    border: 1.5px solid var(--border);
+    border-radius: var(--radius-md);
+    padding: 1.5rem 1.5rem 1.5rem 1.75rem;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.3s var(--ease), box-shadow 0.3s, border-color 0.3s;
+}
+
+/* Liseré vert sur le bord gauche */
+.competition-card::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    top: 1.25rem;
+    bottom: 1.25rem;
+    width: 5px;
+    border-radius: 0 6px 6px 0;
+    background: var(--primary);
+    transition: background-color 0.3s, top 0.3s var(--ease), bottom 0.3s var(--ease);
 }
 
 .competition-card:hover {
-    transform: translateY(-4px);
+    transform: translateY(-5px);
     box-shadow: var(--shadow);
     border-color: var(--primary);
 }
 
+.competition-card:hover::before {
+    background: var(--accent);
+    top: 0.75rem;
+    bottom: 0.75rem;
+}
+
 .competition-title {
-    font-size: 1.25rem;
+    font-family: var(--font-display);
+    font-size: 1.3rem;
     font-weight: 700;
-    color: var(--text-main);
+    letter-spacing: -0.02em;
+    color: var(--ink);
     margin-bottom: 0.5rem;
 }
 
 .competition-detail {
-    font-size: 0.875rem;
+    font-size: 0.9rem;
     color: var(--text-muted);
-    margin-bottom: 0.25rem;
+    margin-bottom: 0.3rem;
 }
 
 .competition-card .btn {
@@ -203,45 +378,136 @@ button:hover, .btn:hover {
     width: 100%;
 }
 
+/* Espace avant le bouton quand le contenu est court */
+.competition-card .btn:not(:first-child) {
+    margin-top: auto;
+}
+
+.competition-card > .competition-detail:last-of-type {
+    margin-bottom: 1.25rem;
+}
+
+/* ==========================================================================
+   Badges
+   ========================================================================== */
 .badge {
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    padding: 0.25rem 0.75rem;
+    padding: 0.3rem 0.85rem;
     border-radius: 9999px;
     font-size: 0.875rem;
-    font-weight: 600;
-    background-color: #E0E7FF;
+    font-weight: 700;
+    background: var(--primary-soft);
     color: var(--primary-hover);
 }
 
-.badge.danger { background-color: var(--danger-bg); color: var(--danger); }
-.badge.points { background-color: var(--success-bg); color: var(--success); font-size: 1.125rem; }
+.badge.danger {
+    background: var(--danger-bg);
+    color: var(--danger);
+}
 
-/* Tableau */
+/* Les points ressortent comme une médaille */
+.badge.points {
+    background: var(--accent);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: 1.125rem;
+    font-weight: 800;
+    padding: 0.35rem 1.05rem;
+    box-shadow:
+        inset 0 1px 0 rgba(255, 255, 255, 0.55),
+        0 0 0 3px var(--accent-soft);
+}
+
+/* ==========================================================================
+   Tableau
+   Les trois premières lignes prennent les couleurs du podium
+   (liseré sur la première cellule : or, argent, bronze).
+   ========================================================================== */
 table {
     width: 100%;
     border-collapse: separate;
     border-spacing: 0;
     margin-top: 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-md);
+    overflow: hidden;
 }
 
-th, td {
+th,
+td {
     padding: 1rem 1.5rem;
     text-align: left;
     border-bottom: 1px solid var(--border);
 }
 
 th {
-    background-color: #F9FAFB;
+    background: var(--ink);
+    color: #E4EFE9;
     font-weight: 600;
-    color: var(--text-muted);
-    text-transform: uppercase;
-    font-size: 0.75rem;
-    letter-spacing: 0.05em;
+    font-size: 0.8rem;
+    letter-spacing: 0.04em;
+    border-bottom: none;
 }
 
-tr:last-child td { border-bottom: none; }
-tr:hover td { background-color: #F9FAFB; }
+td {
+    font-variant-numeric: tabular-nums;
+    transition: background-color 0.2s;
+}
 
-.text-center { text-align: center; margin-top: 2rem; }
+tr:last-child td {
+    border-bottom: none;
+}
+
+tbody tr:hover td {
+    background: var(--surface-2);
+}
+
+tbody tr:nth-child(1) td:first-child { box-shadow: inset 5px 0 0 var(--accent); font-weight: 700; }
+tbody tr:nth-child(2) td:first-child { box-shadow: inset 5px 0 0 var(--silver);  font-weight: 700; }
+tbody tr:nth-child(3) td:first-child { box-shadow: inset 5px 0 0 var(--bronze);  font-weight: 700; }
+
+tbody tr:nth-child(1) td { background: var(--accent-soft); }
+
+/* ==========================================================================
+   Utilitaires
+   ========================================================================== */
+.text-center {
+    text-align: center;
+    margin-top: 2rem;
+}
+
+/* ==========================================================================
+   Responsive
+   ========================================================================== */
+@media (max-width: 640px) {
+    body { padding: 1rem 0.5rem; }
+
+    .container {
+        padding: 2rem 1.25rem;
+        border-radius: 20px;
+    }
+
+    .header-bar {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    th,
+    td {
+        padding: 0.8rem 0.9rem;
+    }
+}
+
+/* ==========================================================================
+   Accessibilité : réduire les animations si demandé
+   ========================================================================== */
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation: none !important;
+        transition: none !important;
+    }
+}
